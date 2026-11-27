@@ -45,7 +45,7 @@
     im.src = src; im.className = 'thumb';
     return im;
   }
-  function render() {
+    function render() {
     listEl.innerHTML = '';
     if (!boxes.length) {
       var empty = document.createElement('div');
@@ -65,6 +65,9 @@
         var l = document.createElement('input');
         l.value = b.link || ''; l.placeholder = 'Link (optional, https://...)';
         l.oninput = function () { b.link = l.value; };
+        var v = document.createElement('input');
+        v.value = b.video || ''; v.placeholder = 'YouTube video link (optional)';
+        v.oninput = function () { b.video = v.value; };
         var x = document.createElement('textarea');
         x.value = b.text || ''; x.placeholder = 'Text';
         x.oninput = function () { b.text = x.value; };
@@ -87,7 +90,7 @@
           rm.onclick = function () { b.img = ''; render(); };
           row.appendChild(rm);
         }
-        card.appendChild(t); card.appendChild(l);
+        card.appendChild(t); card.appendChild(l); card.appendChild(v);
         if (okImg) card.appendChild(imgEl(b.img));
         card.appendChild(pic); card.appendChild(x); card.appendChild(row);
       } else {
@@ -95,7 +98,11 @@
         var h = document.createElement('h2'); h.textContent = b.title || 'Untitled';
         card.appendChild(h);
         var link = /^https?:\/\//i.test(b.link || '') ? b.link : '';
-        if (link) {
+        if (b.video && window.openUnlock) {
+          var ub = document.createElement('button'); ub.textContent = 'Get script';
+          ub.onclick = function () { window.openUnlock(b); };
+          card.appendChild(ub);
+        } else if (link) {
           var go = document.createElement('button'); go.textContent = 'Get script';
           go.onclick = function () { window.location.href = link; };
           card.appendChild(go);
@@ -121,7 +128,7 @@
       }
       listEl.appendChild(card);
     });
- }
+  }
   function load() {
     fetch('/api/boxes').then(function (r) { return r.json(); }).then(function (data) {
       boxes = Array.isArray(data) ? data : [];
@@ -132,7 +139,7 @@
   if (isAdmin) {
     document.getElementById('adminBar').style.display = 'block';
     document.getElementById('addBtn').onclick = function () {
-      boxes.push({ title: '', text: '', link: '', img: '' }); render();
+      boxes.push({ title: '', text: '', link: '', video: '', img: '' }); render();
       window.scrollTo(0, document.body.scrollHeight);
     };
     document.getElementById('saveBtn').onclick = function () {
