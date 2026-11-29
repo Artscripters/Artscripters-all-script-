@@ -139,7 +139,8 @@
   if (isAdmin) {
     document.getElementById('adminBar').style.display = 'block';
     document.getElementById('addBtn').onclick = function () {
-      boxes.push({ title: '', text: '', link: '', video: '', img: '' }); render();
+      boxes.unshift({ title: '', text: '', link: '', video: '', img: '', created: Date.now() }); render();
+window.scrollTo(0, 0);
       window.scrollTo(0, document.body.scrollHeight);
     };
     document.getElementById('saveBtn').onclick = function () {
