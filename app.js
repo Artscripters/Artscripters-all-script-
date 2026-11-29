@@ -54,7 +54,15 @@
       listEl.appendChild(empty);
       return;
     }
-    boxes.forEach(function (b, i) {
+        var latestEl = document.getElementById('latest');
+    if (latestEl) latestEl.innerHTML = '';
+    var latestSet = [];
+    if (!isAdmin) {
+      latestSet = boxes.filter(function (o) { return o.created > 0; })
+        .sort(function (a, c) { return c.created - a.created; })
+        .slice(0, 6);
+    }
+    function makeCard(b, i, target) {
       var card = document.createElement('div');
       card.className = 'box';
       var okImg = typeof b.img === 'string' && b.img.indexOf('data:image/') === 0;
@@ -127,8 +135,10 @@ totop.onclick = function () { var bx = boxes.splice(i, 1)[0]; bx.created = Date.
           card.appendChild(pre); card.appendChild(copy); card.appendChild(get);
         }
       }
-      listEl.appendChild(card);
-    });
+      target.appendChild(card
+        }
+    boxes.forEach(function (b, i) { makeCard(b, i, listEl); });
+    if (latestEl) latestSet.forEach(function (b) { makeCard(b, boxes.indexOf(b), latestEl); });
   }
   function load() {
     fetch('/api/boxes').then(function (r) { return r.json(); }).then(function (data) {
