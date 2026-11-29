@@ -92,8 +92,9 @@
         down.onclick = function () { if (i < boxes.length - 1) { boxes.splice(i + 1, 0, boxes.splice(i, 1)[0]); render(); } }; var totop = document.createElement('button'); totop.className = 'ghost'; totop.textContent = '⇧ Top';
 totop.onclick = function () { var bx = boxes.splice(i, 1)[0]; bx.created = Date.now(); boxes.unshift(bx); render(); window.scrollTo(0, 0); };
         var del = document.createElement('button'); del.className = 'danger'; del.textContent = 'Delete';
+                del.onclick = function () { if (confirm('Delete this box?')) { boxes.splice(i, 1); render(); } };
         row.appendChild(totop); row.appendChild(up); row.appendChild(down); row.appendChild(del);
-        row.appendChild(up); row.appendChild(down); row.appendChild(del);
+        
         if (okImg) {
           var rm = document.createElement('button'); rm.className = 'ghost'; rm.textContent = 'Remove image';
           rm.onclick = function () { b.img = ''; render(); };
@@ -135,7 +136,7 @@ totop.onclick = function () { var bx = boxes.splice(i, 1)[0]; bx.created = Date.
           card.appendChild(pre); card.appendChild(copy); card.appendChild(get);
         }
       }
-      target.appendChild(card
+            target.appendChild(card);
         }
     boxes.forEach(function (b, i) { makeCard(b, i, listEl); });
     if (latestEl) latestSet.forEach(function (b) { makeCard(b, boxes.indexOf(b), latestEl); });
@@ -151,8 +152,8 @@ totop.onclick = function () { var bx = boxes.splice(i, 1)[0]; bx.created = Date.
     document.getElementById('adminBar').style.display = 'block';
     document.getElementById('addBtn').onclick = function () {
       boxes.unshift({ title: '', text: '', link: '', video: '', img: '', created: Date.now() }); render();
-window.scrollTo(0, 0);
-      window.scrollTo(0, document.body.scrollHeight);
+
+      window.scrollTo(0, 0);
     };
     document.getElementById('saveBtn').onclick = function () {
       var pw = getPassword();
