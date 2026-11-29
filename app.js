@@ -96,7 +96,7 @@
       } else {
         if (okImg) card.appendChild(imgEl(b.img));
         var h = document.createElement('h2'); h.textContent = b.title || 'Untitled';
-        card.appendChild(h);
+        card.appendChild(h);if (b.created) { var dt = document.createElement('div'); dt.className = 'date'; dt.textContent = new Date(b.created).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); card.appendChild(dt); }
         var link = /^https?:\/\//i.test(b.link || '') ? b.link : '';
         if (b.video && window.openUnlock) {
           var ub = document.createElement('button'); ub.textContent = 'Get script';
