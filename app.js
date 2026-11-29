@@ -81,9 +81,10 @@
         var up = document.createElement('button'); up.className = 'ghost'; up.textContent = '↑';
         up.onclick = function () { if (i > 0) { boxes.splice(i - 1, 0, boxes.splice(i, 1)[0]); render(); } };
         var down = document.createElement('button'); down.className = 'ghost'; down.textContent = '↓';
-        down.onclick = function () { if (i < boxes.length - 1) { boxes.splice(i + 1, 0, boxes.splice(i, 1)[0]); render(); } };
+        down.onclick = function () { if (i < boxes.length - 1) { boxes.splice(i + 1, 0, boxes.splice(i, 1)[0]); render(); } }; var totop = document.createElement('button'); totop.className = 'ghost'; totop.textContent = '⇧ Top';
+totop.onclick = function () { var bx = boxes.splice(i, 1)[0]; bx.created = Date.now(); boxes.unshift(bx); render(); window.scrollTo(0, 0); };
         var del = document.createElement('button'); del.className = 'danger'; del.textContent = 'Delete';
-        del.onclick = function () { if (confirm('Delete this box?')) { boxes.splice(i, 1); render(); } };
+        row.appendChild(totop); row.appendChild(up); row.appendChild(down); row.appendChild(del);
         row.appendChild(up); row.appendChild(down); row.appendChild(del);
         if (okImg) {
           var rm = document.createElement('button'); rm.className = 'ghost'; rm.textContent = 'Remove image';
