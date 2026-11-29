@@ -13,3 +13,8 @@ body{margin:0;padding-bottom:90px}
 .search input::placeholder{color:var(--mut)}
 .section-title{display:flex;align-items:center;gap:10px;font-family:Orbitron,sans-serif;font-weight:800;font-size:22px;margin:26px 0 14px;color:#fff}
 .section-title i{width:8px;height:26px;border-radius:4px;background:linear-gradient(var(--cy),var(--gold))}
+.date { font-size: 12px; opacity: .6; margin: 2px 0 8px; }
+@media (min-width: 900px) {
+  body, .wrap, main, #list { max-width: 1600px !important; }
+  #list { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 16px !important; }
+}
