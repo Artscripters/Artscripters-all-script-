@@ -18,3 +18,8 @@ body{margin:0;padding-bottom:90px}
   body, .wrap, main, #list { max-width: 1600px !important; }
   #list { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 16px !important; }
 }
+#latest { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+html.admin #latestWrap { display: none; }
+@media (min-width: 900px) {
+  #latest { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+}
