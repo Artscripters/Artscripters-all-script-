@@ -46,7 +46,7 @@
     return im;
   }
     function render() {
-    listEl.innerHTML = '';
+    window.VAULT_BOXES = boxes; listEl.innerHTML = '';
     if (!boxes.length) {
       var empty = document.createElement('div');
       empty.className = 'box';
