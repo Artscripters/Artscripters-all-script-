@@ -27,6 +27,8 @@ export default {
           text: String((b && b.text) || "").slice(0, 50000),
               link: String((b && b.link) || "").slice(0, 2000),
         video: String((b && b.video) || "").slice(0, 300),
+          status: String((b && b.status) || "").slice(0, 20),
+key: String((b && b.key) || "").slice(0, 20),
     created: Number(b && b.created) > 0 ? Number(b.created) : 0,
           img: img,
         };
