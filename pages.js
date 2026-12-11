@@ -206,6 +206,25 @@
   ['list', 'latest'].forEach(function (id) {
     var n = document.getElementById(id);
     if (n) mo.observe(n, { childList: true });
-  });
+  });  var YT = /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/;
+  function vid(s) { var m = YT.exec(s || ''); return m ? m[1] : ''; }
+  (function () {
+    if (isAdmin) return;
+    var id = vid(new URLSearchParams(location.search).get('video'));
+    try {
+      if (id) localStorage.setItem('vaultGoVideo', id + '|' + Date.now());
+      else if (location.hash === '#done') {
+        var s = (localStorage.getItem('vaultGoVideo') || '').split('|');
+        if (Date.now() - Number(s[1]) < 7200000) id = s[0];
+      }
+    } catch (e) {}
+    if (!id) return;
+    var tries = 0;
+    var t = setInterval(function () {
+      var b = boxes().filter(function (x) { return vid(x.video) === id; })[0];
+      if (b) openPage(b);
+      if (b || ++tries > 50) clearInterval(t);
+    }, 300);
+  })();
   scan();
 })();
